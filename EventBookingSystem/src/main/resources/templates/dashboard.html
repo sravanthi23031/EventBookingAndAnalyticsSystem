@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div th:if="${session.user.role == 'ADMIN'}">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark shadow">
+    <div class="container">
+        <span class="navbar-brand fw-bold">Admin Dashboard</span>
+
+        <div>
+            <a href="/add-event" class="btn btn-outline-light me-2">Add Event</a>
+            <a href="/events" class="btn btn-outline-light me-2">Events</a>
+            <a href="/my-bookings?userId=1" class="btn btn-outline-light me-2">All Bookings</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4 fw-bold">Analytics Dashboard</h2>
+
+<div class="row g-4">
+
+<!-- Booking Count -->
+<div class="col-md-6">
+<div class="card shadow border-0 rounded-4 h-100">
+<div class="card-header bg-primary text-white fw-bold">
+<i class="bi bi-bar-chart"></i> Booking Count per Event
+</div>
+<div class="card-body">
+
+<table class="table table-hover">
+<thead class="table-light">
+<tr>
+<th>Event</th>
+<th>Bookings</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="d : ${bookingCount}">
+<td th:text="${d[0]}"></td>
+<td th:text="${d[1]}"></td>
+</tr>
+</tbody>
+</table>
+
+<p class="text-center text-muted"
+   th:if="${bookingCount == null or #lists.isEmpty(bookingCount)}">
+    No booking data available
+</p>
+
+</div>
+</div>
+</div>
+
+<!-- Revenue -->
+<div class="col-md-6">
+<div class="card shadow border-0 rounded-4 h-100">
+<div class="card-header bg-success text-white fw-bold">
+<i class="bi bi-currency-rupee"></i> Revenue per Event
+</div>
+<div class="card-body">
+
+<table class="table table-hover">
+<thead class="table-light">
+<tr>
+<th>Event</th>
+<th>Revenue</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="r : ${revenue}">
+<td th:text="${r[0]}"></td>
+<td th:text="${r[1]}"></td>
+</tr>
+</tbody>
+</table>
+
+<p class="text-center text-muted"
+   th:if="${revenue == null or #lists.isEmpty(revenue)}">
+    No revenue data available
+</p>
+
+</div>
+</div>
+</div>
+
+<!-- Top Selling Event -->
+<div class="col-md-6">
+<div class="card shadow border-0 rounded-4 h-100">
+<div class="card-header bg-warning text-dark fw-bold">
+<i class="bi bi-star-fill"></i> Top Selling Event
+</div>
+
+<div class="card-body text-center">
+
+<!-- FIXED PART -->
+<div th:if="${topEvent != null and !#lists.isEmpty(topEvent)}">
+
+    <h4 th:text="${topEvent[0][0]}"></h4>
+
+    <p class="text-muted">
+        (<span th:text="${topEvent[0][1]}"></span> bookings)
+    </p>
+
+</div>
+
+<p class="text-muted"
+   th:if="${topEvent == null or #lists.isEmpty(topEvent)}">
+    No data available
+</p>
+
+</div>
+</div>
+</div>
+
+<!-- Sold Out Events -->
+<div class="col-md-6">
+<div class="card shadow border-0 rounded-4 h-100">
+<div class="card-header bg-danger text-white fw-bold">
+<i class="bi bi-x-circle"></i> Sold Out Events
+</div>
+
+<div class="card-body">
+
+<ul class="list-group list-group-flush">
+<li class="list-group-item"
+    th:each="e : ${soldOutEvents}"
+    th:text="${e}">
+</li>
+</ul>
+
+<p class="text-muted text-center mt-3"
+   th:if="${soldOutEvents == null or #lists.isEmpty(soldOutEvents)}">
+    No sold out events
+</p>
+
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- USER ACCESS DENIED -->
+<div th:if="${session.user.role != 'ADMIN'}" class="text-center mt-5">
+<h3 class="text-danger">Access Denied</h3>
+<a href="/events" class="btn btn-primary mt-3">Go to Events</a>
+</div>
+
+</body>
+</html>
