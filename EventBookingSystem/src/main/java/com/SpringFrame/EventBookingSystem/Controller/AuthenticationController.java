@@ -77,7 +77,7 @@ public class AuthenticationController {
 
         boolean isValid = otpService.validateOtp(email, otp);
 
-        if (!isValid) {3
+        if (!isValid) {
             model.addAttribute("error", "Invalid OTP");
             return "login";
         }

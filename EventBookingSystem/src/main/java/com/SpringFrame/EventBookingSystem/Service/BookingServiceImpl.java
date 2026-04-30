@@ -24,6 +24,9 @@ public class BookingServiceImpl implements BookingService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private EmailService emailService;
+
     @Override
     public Booking bookTickets(Long eventId, Long userId, int tickets) {
 
@@ -33,13 +36,17 @@ public class BookingServiceImpl implements BookingService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        if (tickets <= 0) throw new RuntimeException("Invalid tickets");
+        if (tickets <= 0) {
+            throw new RuntimeException("Invalid tickets");
+        }
 
-        if (event.getAvailableSeats() < tickets)
+        if (event.getAvailableSeats() < tickets) {
             throw new RuntimeException("Not enough seats");
+        }
 
-        if (event.getDate().isBefore(LocalDate.now()))
+        if (event.getDate().isBefore(LocalDate.now())) {
             throw new RuntimeException("Event expired");
+        }
 
         event.setAvailableSeats(event.getAvailableSeats() - tickets);
         eventRepository.save(event);
@@ -52,7 +59,17 @@ public class BookingServiceImpl implements BookingService {
         booking.setBookingDate(LocalDate.now());
         booking.setStatus("CONFIRMED");
 
-        return bookingRepository.save(booking);
+        Booking savedBooking = bookingRepository.save(booking);
+
+        emailService.sendBookingConfirmation(
+                user.getEmail(),
+                user.getName(),
+                event.getTitle(),
+                tickets,
+                booking.getTotalAmount()
+        );
+
+        return savedBooking;
     }
 
     @Override
