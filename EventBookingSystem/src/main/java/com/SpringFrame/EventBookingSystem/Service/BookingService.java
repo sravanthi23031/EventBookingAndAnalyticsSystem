@@ -1,21 +1,19 @@
 package com.SpringFrame.EventBookingSystem.Service;
 
+import com.SpringFrame.EventBookingSystem.model.Booking;
 import java.util.List;
 
-import com.SpringFrame.EventBookingSystem.model.Booking;
-
 public interface BookingService {
-	 Booking bookTickets(Long eventId, Long userId, int tickets);
 
-	    List<Booking> getBookingsByUser(Long userId);
+    Booking bookTickets(Long eventId, Long userId, int tickets);
 
-	    List<Booking> getBookingsByEvent(Long eventId);
+    List<Booking> getBookingsByUser(Long userId);
 
-	    List<Object[]> getBookingCountByEvent();
+    List<Object[]> getBookingCountByEvent();
 
-	    List<Object[]> getRevenueByEvent();
-	    
-	   List<Object[]> getTopSellingEvent();
+    List<Object[]> getRevenueByEvent();
 
-	    List<Object[]> getBookingsByUserReport();
+    List<Object[]> getTopSellingEvent();
+
+    List<Object[]> getBookingsByUserReport();
 }

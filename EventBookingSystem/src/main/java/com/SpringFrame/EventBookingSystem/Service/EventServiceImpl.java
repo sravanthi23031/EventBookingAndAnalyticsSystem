@@ -1,46 +1,41 @@
 package com.SpringFrame.EventBookingSystem.Service;
 
-import java.util.List;
-
+import com.SpringFrame.EventBookingSystem.Repository.EventRepository;
+import com.SpringFrame.EventBookingSystem.model.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.SpringFrame.EventBookingSystem.Repository.EventRepository;
-import com.SpringFrame.EventBookingSystem.model.Event;
+import java.util.List;
 
 @Service
 public class EventServiceImpl implements EventService {
-	@Autowired
-	private EventRepository eventRepository;
 
-	@Override
-	public List<Event> getAllEvents() {
+    @Autowired
+    private EventRepository eventRepository;
 
-		return eventRepository.findAll();
-	}
+    @Override
+    public List<Event> getAllEvents() {
+        return eventRepository.findAll();
+    }
 
-	@Override
-	public Event getEventById(Long id) {
+    @Override
+    public Event getEventById(Long id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Event not found"));
+    }
 
-		return eventRepository.findById(id).orElseThrow();
-	}
+    @Override
+    public Event saveEvent(Event event) {
+        return eventRepository.save(event);
+    }
 
-	@Override
-	public Event saveEvent(Event event) {
+    @Override
+    public void deleteEvent(Long id) {
+        eventRepository.deleteById(id);
+    }
 
-		return eventRepository.save(event);
-	}
-
-	@Override
-	public void deleteEvent(Long id) {
-		eventRepository.deleteById(id);
-
-	}
-
-	@Override
-	public List<String> getSoldOutEvents() {
-		
-		return eventRepository.getSoldOutEvents();
-	}
-
+    @Override
+    public List<String> getSoldOutEvents() {
+        return eventRepository.getSoldOutEvents();
+    }
 }

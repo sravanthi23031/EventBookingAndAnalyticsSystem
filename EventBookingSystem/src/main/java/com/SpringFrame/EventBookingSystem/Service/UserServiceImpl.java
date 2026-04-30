@@ -1,44 +1,41 @@
 package com.SpringFrame.EventBookingSystem.Service;
 
+import com.SpringFrame.EventBookingSystem.Repository.UserRepository;
+import com.SpringFrame.EventBookingSystem.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.SpringFrame.EventBookingSystem.Repository.UserRepository;
-import com.SpringFrame.EventBookingSystem.model.User;
-
 @Service
 public class UserServiceImpl implements UserService {
-	@Autowired
-	private UserRepository userRepository;
 
-	@Override
-	public User saveUser(User user) {
+    @Autowired
+    private UserRepository userRepository;
 
-		return userRepository.save(user);
-	}
+    @Override
+    public User saveUser(User user) {
+        return userRepository.save(user);
+    }
 
-	@Override
-	public User getUserById(Long id) {
+    @Override
+    public User getUserById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
 
-		return userRepository.findById(id).orElseThrow();
-	}
+    @Override
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElse(null);
+    }
 
-	@Override
-	public  User findByEmail(String email) {
+    @Override
+    public User registerUser(User user) {
 
-		return userRepository.findByEmail(email).orElseThrow(null);
-	}
+        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            throw new RuntimeException("Email already exists");
+        }
 
-	@Override
-	public User registerUser(User user) {
-		 if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-			 
-			
-		        throw new RuntimeException("Email already exists");
-		    }
-
-		    user.setRole("USER");
-		return userRepository.save(user);
-	}
-
+        user.setRole("USER");
+        return userRepository.save(user);
+    }
 }
